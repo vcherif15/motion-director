@@ -1,0 +1,209 @@
+{
+ "name": "Nook launch",
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "bpm": 125,
+ "world": "wave",
+ "music": {
+  "style": "air",
+  "db": -12
+ },
+ "scenes": [
+  {
+   "shot": "swarm",
+   "dur": 2.88,
+   "plate": "props/desk.jpg",
+   "from": [
+    0.505,
+    0.5
+   ],
+   "hero": 8,
+   "cards": [
+    {
+     "name": "Lena",
+     "text": "Where is the file?"
+    },
+    {
+     "name": "Tom",
+     "text": "Which version?"
+    },
+    {
+     "name": "Ada",
+     "text": "Is this the last one?"
+    },
+    {
+     "name": "Milo",
+     "text": "Can you resend it?"
+    },
+    {
+     "name": "Sara",
+     "text": "Link is broken"
+    },
+    {
+     "name": "Omar",
+     "text": "Who has access?"
+    },
+    {
+     "name": "Ines",
+     "text": "It was in the chat"
+    },
+    {
+     "name": "Joao",
+     "text": "Which chat?"
+    },
+    {
+     "name": "Your whole team",
+     "text": "Where is everything?"
+    }
+   ]
+  },
+  {
+   "shot": "press",
+   "dur": 2.4,
+   "enter": "push",
+   "dir": "up",
+   "plate": "props/room.jpg",
+   "pill": "props/pill.png",
+   "label": "Tidy up",
+   "letterbox": 0.13
+  },
+  {
+   "shot": "behind",
+   "dur": 2.4,
+   "enter": "impact",
+   "word": "Quiet",
+   "object": "props/umbrella.png",
+   "left": "one home",
+   "right": "for the work",
+   "bg": "fx/sky.jpg",
+   "ink": "paper",
+   "sub": "lead"
+  },
+  {
+   "shot": "split",
+   "dur": 3.36,
+   "enter": "cut",
+   "object": "props/umbrella.png",
+   "bg": "fx/sky.jpg",
+   "title": "One place\nfor *all of it*",
+   "thumbs": [
+    "props/desk.jpg",
+    "props/room.jpg",
+    "fx/sky.jpg"
+   ],
+   "list": [
+    "Files and versions",
+    "Notes",
+    "Conversations",
+    "Tasks and dates",
+    "Search across everything"
+   ]
+  },
+  {
+   "shot": "unpack",
+   "dur": 2.4,
+   "enter": "zoom",
+   "word": "together",
+   "back": "props/folder_back.png",
+   "front": "props/folder_front.png",
+   "tabs": [
+    "Files",
+    "Notes",
+    "Chats"
+   ]
+  },
+  {
+   "shot": "app",
+   "dur": 3.36,
+   "enter": "push",
+   "brand": "Nook",
+   "nav": [
+    "Home",
+    "Projects",
+    "Files",
+    "Notes",
+    "People"
+   ],
+   "title": "Find it in *one search*",
+   "tiles": [
+    "props/desk.jpg",
+    "Brief",
+    "props/room.jpg",
+    "Budget",
+    "fx/sky.jpg"
+   ],
+   "pills": [
+    "Files",
+    "Notes",
+    "Chats",
+    "Tasks"
+   ],
+   "pick": 1
+  },
+  {
+   "shot": "leader",
+   "dur": 2.88,
+   "enter": "iris",
+   "words": [
+    "Open",
+    "Find",
+    "!Done"
+   ]
+  },
+  {
+   "shot": "end",
+   "dur": 3.36,
+   "enter": "zoom",
+   "name": "Nook",
+   "line": "Everything your team works on, in one place",
+   "action": "Start free",
+   "bg": "paper",
+   "stroke": [
+    [
+     0.02,
+     0.85
+    ],
+    [
+     0.18,
+     0.2
+    ],
+    [
+     0.3,
+     0.12
+    ],
+    [
+     0.34,
+     0.5
+    ],
+    [
+     0.42,
+     0.85
+    ],
+    [
+     0.6,
+     0.6
+    ],
+    [
+     0.7,
+     0.15
+    ],
+    [
+     0.84,
+     0.2
+    ],
+    [
+     0.8,
+     0.7
+    ],
+    [
+     0.98,
+     0.8
+    ]
+   ]
+  }
+ ],
+ "ok": [
+  "weak contrast: \"Quiet\""
+ ]
+}

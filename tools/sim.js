@@ -1,0 +1,21 @@
+/* node sim.js <file.jsx> <meta.json> <out.json>  - run a script in the strict After Effects stand-in */
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'); const acorn=require('./vendor/acorn.js'); const makeAE=require('./aemock.js');
+const [,,file,metaF,outF]=process.argv; const src=fs.readFileSync(file,'utf8'), meta=JSON.parse(fs.readFileSync(metaF,'utf8'));
+const fail=(kind,msg)=>{ console.log(JSON.stringify({ok:false,kind,msg})); process.exit(1); };
+/* 1. ES3 grammar + the two ExtendScript precedence bugs */
+let ast; try { ast=acorn.parse(src,{ecmaVersion:3,locations:true,allowReserved:false}); } catch(e){ fail('syntax',`ExtendScript cannot read this (ES3 only): ${e.message}\n   ${src.split('\n')[(e.loc||{line:1}).line-1]||''}`); }
+const warn=[]; const par=n=>src[n.start-1]==='('||/\(\s*$/.test(src.slice(Math.max(0,n.start-6),n.start));
+(function w(n,p){ if(!n||typeof n.type!=='string') return; if(n.type==='ConditionalExpression') for(const k of ['test','consequent','alternate']) if(n[k].type==='ConditionalExpression'&&!par(n[k])) fail('syntax',`line ${n.loc.start.line}: ExtendScript reads nested ?: wrongly. Put the inner one in parentheses.`);
+  if(n.type==='LogicalExpression') for(const k of ['left','right']) if(n[k].type==='LogicalExpression'&&n[k].operator!==n.operator&&!par(n[k])) fail('syntax',`line ${n.loc.start.line}: mix of && and || without parentheses; ExtendScript can read it wrongly.`);
+  if(n.type==='CallExpression'&&n.callee.type==='MemberExpression'&&!n.callee.computed&&/^(forEach|map|filter|reduce|reduceRight|some|every|find|findIndex|includes|flat|flatMap|fill|padStart|padEnd|startsWith|endsWith|trim|repeat|bind|entries)$/.test(n.callee.property.name)) fail('syntax',`line ${n.loc.start.line}: .${n.callee.property.name}() does not exist in ExtendScript (ES3). Use a for loop.`);
+  for(const k in n){ const v=n[k]; if(Array.isArray(v)) v.forEach(x=>w(x,n)); else if(v&&typeof v==='object'&&v.type) w(v,n); } })(ast);
+/* 2. run */
+const AE=makeAE({root:path.dirname(path.resolve(file)),file:path.resolve(file),fonts:meta.fonts||{},strings:meta.strings||{},version:meta.version,os:meta.os,onLog:m=>warn.push(m),media:(p,seq)=>{ const m=(meta.media||{})[path.resolve(p)]; if(!m) throw new Error('After Effects error: no media info for '+p+' (not in the assets folder?)'); return seq?Object.assign({},m.seq):m; }});
+const ctx=vm.createContext(AE.env);
+vm.runInContext(`(function(){ var S=String.prototype,O=Object,bad; Array.prototype.indexOf=function(){ throw new Error('Array.indexOf does not exist in ExtendScript: use MG.indexOf(list, item)'); }; delete Array.isArray; bad=['trim','includes','startsWith','endsWith','repeat','padStart','padEnd','trimStart','trimEnd','at','matchAll','replaceAll']; for(i=0;i<bad.length;i++) delete S[bad[i]];
+  bad=['keys','values','entries','assign','create','freeze','defineProperty','fromEntries','getOwnPropertyNames','defineProperties']; for(i=0;i<bad.length;i++) delete O[bad[i]]; delete Function.prototype.bind; delete Date.now; delete Number.isInteger; delete Number.isFinite; delete Math.sign; delete Math.hypot; delete Math.trunc; delete Math.log2; delete Math.cbrt; })(); delete globalThis.JSON; delete globalThis.Map; delete globalThis.Set; delete globalThis.Promise; delete globalThis.Symbol; delete globalThis.Reflect; delete globalThis.Proxy; delete globalThis.console; delete globalThis.globalThis;`,ctx);
+try { vm.runInContext(src,ctx,{filename:path.basename(file),timeout:120000}); } catch(e){ const at=(e.stack||'').split('\n').filter(l=>l.includes(path.basename(file))).slice(0,6).join('\n'); fail('run',`${e.message}\n${at}`); }
+let J; try { J=AE.bake(); } catch(e){ fail('bake',e.message+'\n'+(e.stack||'').split('\n').slice(1,4).join('\n')); }
+if(J.main===null&&!meta.allowNoMain) fail('run','the script opened no main composition (openInViewer)'+(AE.alerts.length?': '+AE.alerts.join(' | '):''));
+J.log=warn; J.widths=vm.runInContext('typeof MG!=="undefined"&&MG.current()?MG.current().widths:[]',ctx); fs.writeFileSync(outF,JSON.stringify(J)); console.log(JSON.stringify({ok:true,comps:Object.keys(J.comps).length,layers:Object.values(J.comps).reduce((a,c)=>a+c.layers.length,0),alerts:AE.alerts,log:warn}));

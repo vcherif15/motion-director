@@ -1,0 +1,97 @@
+{
+ "name": "Loud",
+ "w": 1920,
+ "h": 1080,
+ "fps": 24,
+ "bpm": 92,
+ "world": "vox",
+ "music": {
+  "style": "doc",
+  "db": -13,
+  "minor": true
+ },
+ "scenes": [
+  {
+   "shot": "collage",
+   "dur": 3.26,
+   "cutout": "dancer.png",
+   "text": "In 1924, a party had a *problem*",
+   "tag": "The band was too quiet"
+  },
+  {
+   "shot": "timeline",
+   "dur": 5.87,
+   "stops": [
+    {
+     "when": "1877",
+     "text": "Sound can be kept",
+     "cutout": "gramophone.png"
+    },
+    {
+     "when": "1906",
+     "text": "Sound can be made stronger",
+     "cutout": "megaphone.png"
+    },
+    {
+     "when": "1925",
+     "text": "A whole hall can hear it",
+     "cutout": "crowd.png"
+    }
+   ]
+  },
+  {
+   "shot": "statement",
+   "dur": 2.6,
+   "enter": "cut",
+   "bg": "accent",
+   "text": "A whisper could now fill a *room*",
+   "object": "megaphone.png"
+  },
+  {
+   "shot": "stat",
+   "dur": 3.26,
+   "enter": "push",
+   "value": "3,000",
+   "label": "people could dance to one singer",
+   "bars": [
+    120,
+    180,
+    260,
+    3000
+   ],
+   "names": [
+    "1910",
+    "1915",
+    "1920",
+    "1925"
+   ]
+  },
+  {
+   "shot": "collage",
+   "dur": 3.91,
+   "side": "left",
+   "tone": "lead",
+   "cutout": "gramophone.png",
+   "text": "The machine did not play music *louder*",
+   "tag": "It changed who got to hear it",
+   "ring": [
+    0.35,
+    0.3,
+    0.2
+   ],
+   "ringColor": "accent"
+  },
+  {
+   "shot": "end",
+   "dur": 2.6,
+   "enter": "page",
+   "name": "How loud began",
+   "line": "Episode 4 of The Quiet Century",
+   "bg": "accent",
+   "ink": "ink",
+   "mark": "gramophone.png",
+   "big": true,
+   "mono": true
+  }
+ ]
+}

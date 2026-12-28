@@ -1,0 +1,8 @@
+numpy
+pillow
+skia-python
+uharfbuzz
+fonttools
+imageio-ffmpeg
+svgelements
+opencv-python-headless

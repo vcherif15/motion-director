@@ -1,0 +1,7 @@
+{"about": "Bright 3D desk world: one violet-to-pink family, real objects with coloured shadows, printed dots, sunlight. Camera strikes and settles on every beat. Measured on a SaaS launch film.",
+ "fonts": {"head": "Bricolage Grotesque:700", "text": "Host Grotesk:500", "mono": "JetBrains Mono:500"},
+ "color": {"bg": "#b48bff", "paper": "#fdf7f4", "ink": "#24114f", "accent": "#ee1277", "accent2": "#e58ae6", "lead": "#6f3fe8", "soft": "#ffb08a", "shade": "#2c0d66"},
+ "type": {"reveal": "cool", "track": -30, "lead": 1.0},
+ "camera": {"style": "strike", "zoom": 0.34, "rot": 5, "drift": 0.02, "beat": 0.72, "settle": 0.62},
+ "finish": {"halftone": 0.34, "leak": 0.42, "dust": 22, "vignette": 20, "grain": 3, "shadow": 0.42},
+ "enter": "zoom", "lead": "props/cursor_seq/cursor_000.png"}

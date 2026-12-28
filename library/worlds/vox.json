@@ -1,0 +1,7 @@
+{"about": "Paper explainer: cut-out photographs that move by hand, words on printed strips, one drawn ring around the point, torn sheets between chapters. For history, politics, science, how things work.",
+ "fonts": {"head": "Archivo:800", "text": "Archivo:600", "mono": "JetBrains Mono:500"},
+ "color": {"bg": "#efe6d2", "paper": "#fbf6ea", "ink": "#1b1a1f", "accent": "#f7c623", "accent2": "#3f7f8c", "lead": "#e0402b", "soft": "#e9a89a", "shade": "#2b2118"},
+ "type": {"reveal": "stamp", "track": -20, "lead": 1.0},
+ "camera": {"style": "strike", "zoom": 0.12, "rot": 1.6, "drift": 0.022, "beat": 0.9, "settle": 0.5},
+ "finish": {"halftone": 0, "leak": 0, "dust": 0, "vignette": 16, "grain": 6, "shadow": 0.3, "paper": "fx/paper.jpg"},
+ "enter": "tear"}

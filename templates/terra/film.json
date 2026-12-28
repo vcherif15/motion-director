@@ -1,0 +1,102 @@
+{
+ "name": "Tern launch",
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "bpm": 100,
+ "world": "terra",
+ "music": {
+  "style": "air",
+  "db": -17
+ },
+ "scenes": [
+  {
+   "shot": "statement",
+   "dur": 3,
+   "text": "Some bugs hide for *three years*",
+   "note": "This one took an afternoon"
+  },
+  {
+   "shot": "prompt",
+   "dur": 5.4,
+   "hello": "Good evening, Maya",
+   "ask": "Payments fail for some customers every Sunday night. Find out why and fix it.",
+   "steps": [
+    "Read 214 files in the payments service",
+    "Found it: the weekly job locks the ledger",
+    "Wrote the fix and 6 tests"
+   ]
+  },
+  {
+   "shot": "code",
+   "dur": 3.6,
+   "enter": "push",
+   "dir": "up",
+   "title": "Three lines, *one* cause",
+   "file": "ledger/settle.py",
+   "hot": 4,
+   "lines": [
+    "def settle(batch):",
+    "    rows = open_rows(batch)",
+    "-   with ledger.lock():",
+    "-       write(rows)",
+    "+   for part in chunks(rows, 500):",
+    "+       with ledger.lock(part):",
+    "+           write(part)"
+   ]
+  },
+  {
+   "shot": "stat",
+   "dur": 3,
+   "enter": "push",
+   "value": "99.98",
+   "unit": "%",
+   "from": 90,
+   "label": "of Sunday payments now go through",
+   "bars": [
+    61,
+    64,
+    58,
+    66,
+    99
+   ],
+   "names": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "Now"
+   ]
+  },
+  {
+   "shot": "cards",
+   "dur": 3.6,
+   "title": "It works the way you do",
+   "cards": [
+    {
+     "title": "Reads first",
+     "text": "The whole project, before one line is changed"
+    },
+    {
+     "title": "Shows its work",
+     "text": "Every step can be opened, checked and undone",
+     "hot": true
+    },
+    {
+     "title": "Knows when to ask",
+     "text": "A question costs less than a wrong guess"
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "dur": 3,
+   "enter": "iris",
+   "name": "Tern",
+   "line": "A careful engineer, on call",
+   "action": "Give it a hard one",
+   "bg": "lead",
+   "ink": "paper"
+  }
+ ]
+}

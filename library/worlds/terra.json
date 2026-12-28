@@ -1,0 +1,42 @@
+{
+ "about": "Calm editorial interface: warm paper, a book serif, clay orange used once per picture. Things are placed, not thrown. For AI tools, research, serious software.",
+ "fonts": {
+  "head": "Source Serif 4:500",
+  "text": "Inter Tight:500",
+  "mono": "JetBrains Mono:500"
+ },
+ "color": {
+  "bg": "#f0eee6",
+  "paper": "#fdfcf9",
+  "ink": "#1f1e1b",
+  "accent": "#d4704f",
+  "accent2": "#a8bfa2",
+  "lead": "#2b2a27",
+  "soft": "#e3c9a8",
+  "shade": "#2a231c"
+ },
+ "type": {
+  "reveal": "soft",
+  "track": -25,
+  "lead": 1.06
+ },
+ "camera": {
+  "style": "calm",
+  "zoom": 0.14,
+  "rot": 0,
+  "drift": 0.012,
+  "beat": 1.0,
+  "settle": 0.85
+ },
+ "finish": {
+  "halftone": 0,
+  "leak": 0,
+  "dust": 0,
+  "vignette": 0,
+  "grain": 2,
+  "shadow": 0.16,
+  "edge": 0.035
+ },
+ "enter": "settle",
+ "lead": "props/pointer.png"
+}
